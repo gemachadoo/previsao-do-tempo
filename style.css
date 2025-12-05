@@ -1,0 +1,238 @@
+/* Variáveis de Tema */
+:root {
+    --bg-light: #f4f7f6;
+    --text-light: #333;
+    --card-bg-light: #ffffff;
+    --header-bg-light: #007bff;
+    --header-text-light: white;
+    --shadow: rgba(0, 0, 0, 0.1);
+
+    --bg-dark: #2c3e50;
+    --text-dark: #ecf0f1;
+    --card-bg-dark: #34495e;
+    --header-bg-dark: #1e3040;
+    --header-text-dark: white;
+}
+
+/* Estilos Globais */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Temas (Requisito 7) */
+.light-theme {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+}
+
+.dark-theme {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+.dark-theme .card {
+    background-color: var(--card-bg-dark);
+    color: var(--text-dark);
+}
+
+.dark-theme .header {
+    background-color: var(--header-bg-dark);
+    color: var(--header-text-dark);
+}
+
+/* Header/Controles */
+.header {
+    background-color: var(--header-bg-light);
+    color: var(--header-text-light);
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.header-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#city-input, .header button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+#city-input {
+    width: 250px;
+    background-color: white;
+    color: var(--text-light);
+}
+
+.header button {
+    cursor: pointer;
+    background-color: #ff9900;
+    color: white;
+    font-weight: bold;
+}
+
+/* Dashboard Container (Grid para Desktop - Requisito 8) */
+.dashboard-container {
+    padding: 20px;
+    display: grid;
+    gap: 20px;
+    grid-template-areas:
+        "current current"
+        "table table"
+        "charts charts";
+}
+
+/* Estilo Básico do Card */
+.card {
+    background-color: var(--card-bg-light);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px var(--shadow);
+}
+
+/* Clima Atual */
+.current-weather {
+    grid-area: current;
+}
+
+.current-data {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px 0;
+    flex-wrap: wrap;
+}
+
+.main-temp-box {
+    text-align: center;
+}
+
+.main-temp {
+    font-size: 5em;
+    font-weight: 700;
+    color: #ff9900; /* Cor de destaque */
+}
+
+.description {
+    font-size: 1.2em;
+    font-style: italic;
+    margin-top: -10px;
+}
+
+.details p {
+    margin: 5px 0;
+    font-size: 1.1em;
+}
+
+/* Tabela de Previsão */
+.forecast-table {
+    grid-area: table;
+    overflow-x: auto; /* Garante a rolagem em telas pequenas */
+}
+
+.forecast-table h2 {
+    margin-bottom: 15px;
+}
+
+#forecast-details {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#forecast-details th, #forecast-details td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+#forecast-details th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.dark-theme #forecast-details th {
+    background-color: #455a64;
+}
+.dark-theme #forecast-details td {
+    border-color: #444;
+}
+
+
+/* Gráficos */
+.charts-section {
+    grid-area: charts;
+}
+
+.charts-section h2 {
+    margin-bottom: 15px;
+}
+
+.chart-container {
+    width: 100%;
+    margin-bottom: 20px;
+    /* Ajusta o tamanho da área do gráfico */
+    max-height: 350px; 
+}
+
+/* Responsividade (Requisito 8 - Mobile First) */
+@media (min-width: 768px) {
+    /* Ajusta o grid para 2 colunas em telas maiores (tablets/desktops) */
+    .dashboard-container {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "current current"
+            "table table"
+            "charts-temp charts-humidity";
+    }
+    
+    .current-data {
+        justify-content: space-around; /* Mais espaço entre os elementos */
+    }
+
+    .charts-section {
+        /* Desativa o grid original para usar o grid do container principal */
+        display: contents; 
+    }
+
+    .charts-section .chart-container:first-child {
+        grid-area: charts-temp;
+    }
+    .charts-section .chart-container:last-child {
+        grid-area: charts-humidity;
+    }
+}
+
+@media (min-width: 1024px) {
+    /* Layout de 3 colunas para desktop */
+    .dashboard-container {
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-areas:
+            "current table table"
+            "charts-temp charts-temp charts-humidity";
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .header {
+        padding: 20px 40px;
+    }
+}

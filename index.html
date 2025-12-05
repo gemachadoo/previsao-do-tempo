@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Previsão do Tempo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+<body class="light-theme">
+    <header class="header">
+        <h1>Dashboard - Previsão do Tempo</h1>
+        <div class="header-controls">
+            <input type="text" id="city-input" placeholder="Buscar cidade (ex: Porto Alegre)">
+            <button id="search-btn">Buscar</button>
+            <button id="theme-toggle">Trocar Tema</button>
+            <button id="geo-btn">Minha Localização</button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="current-weather card">
+            <h2>Clima Atual em <span id="current-city">...</span></h2>
+            <div class="current-data">
+                <div class="main-temp-box">
+                    <p id="current-temp" class="main-temp">--</p>
+                    <p id="current-description" class="description">Carregando...</p>
+                </div>
+                <div class="details">
+                    <p>Máx: <span id="current-max-temp">--</span>°C</p>
+                    <p>Mín: <span id="current-min-temp">--</span>°C</p>
+                    <p>Umidade: <span id="current-humidity">--</span>%</p>
+                    <p>Vento: <span id="current-wind">--</span> km/h</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="forecast-table card">
+            <h2>Previsão para 5 Dias</h2>
+            <table id="forecast-details">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Condição</th>
+                        <th>Temp. Média</th>
+                        <th>Temp. Máx.</th>
+                        <th>Vento</th>
+                        <th>Prob. Chuva</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="6">Aguardando dados...</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="charts-section card">
+            <h2>Oscilação (5 Dias)</h2>
+            <div class="chart-container">
+                <canvas id="temperatureChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="humidityChart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
